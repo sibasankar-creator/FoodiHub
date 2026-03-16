@@ -1,0 +1,925 @@
+/* ===== SELECT DROPDOWN ONLY ===== */
+
+.admin-form select{
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+
+    font-size: 14px;
+    color: #111827;
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+
+    background-color: #fafafa;
+    cursor: pointer;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+/* hover */
+.admin-form select:hover{
+    background: #ffffff;
+}
+
+/* focus */
+.admin-form select:focus{
+    border-color: #111827;
+    background: #ffffff;
+}
+
+/* options */
+.admin-form select option{
+    padding: 8px;
+}
+
+
+
+
+
+
+
+/* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ================= VARIABLES ================= */
+:root {
+    --primary: #ff7a00;
+    --primary-light: #fff7ed;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #f1f5f9;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    --radius-lg: 20px;
+}
+
+/* ================= BASE STYLES ================= */
+h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+    color: var(--text-dark);
+}
+
+/* ================= FORM CARD (ADD ADMIN) ================= */
+.admin-form {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    max-width: 500px;
+    margin-bottom: 50px;
+    transition: transform 0.3s ease;
+}
+
+.admin-form:focus-within {
+    transform: translateY(-5px);
+}
+
+input[type="text"], 
+input[type="password"] {
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fcfcfc;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+button[name="add_admin"] {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button[name="add_admin"]:hover {
+    background: #000;
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 50px 0;
+}
+
+/* ================= MANAGE TABLE ================= */
+.admin-table {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+th {
+    background: #fafbfc;
+    color: var(--text-muted);
+    padding: 18px 25px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 18px 25px;
+    font-size: 15px;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #fdfdfd;
+}
+
+/* ================= ACTION LINKS ================= */
+.admin-table a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+/* Edit Button */
+.admin-table a[href*="edit"] {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.admin-table a[href*="edit"]:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Delete Button */
+.admin-table a[href*="delete"] {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.admin-table a[href*="delete"]:hover {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .admin-form {
+        max-width: 100%;
+    }
+    
+    .admin-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+
+
+
+
+
+/*  Product Design here */
+
+/* ================= VARIABLES ================= *
+
+:root {
+    --primary: #ff7a00;
+    --primary-soft: #fff7ed;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border: #f1f5f9;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    --radius: 16px;
+}
+
+
+h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 30px 0 20px;
+    letter-spacing: -0.5px;
+}
+
+/* ================= MODERN FORM (ADD PRODUCT) ================= */
+.admin-form {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    max-width: 600px;
+    display: grid;
+    gap: 15px;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="number"] {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fcfcfc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+/* Custom File Upload Styling */
+.admin-form input[type="file"] {
+    padding: 10px;
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.admin-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.admin-form button {
+    background: var(--primary);
+    color: #fff;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.admin-form button:hover {
+    background: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 50px 0;
+}
+
+/* ================= PRODUCT TABLE ================= */
+.admin-table {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.admin-table th {
+    background: #fafbfc;
+    color: var(--text-muted);
+    padding: 18px 25px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+}
+
+.admin-table td {
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+
+/* Product Image in Table */
+.admin-table img {
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.admin-table tr:hover img {
+    transform: scale(1.1);
+}
+
+/* Price Highlight */
+.admin-table td:nth-child(3) {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+
+
+/* ================= ACTION BUTTONS ================= */
+.admin-table a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+/* Edit Link */
+.admin-table a[href*="edit"] {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.admin-table a[href*="edit"]:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* Delete Link */
+.admin-table a[href*="delete"] {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.admin-table a[href*="delete"]:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .admin-table { display: block; overflow-x: auto; }
+}
+
+
+
+
+
+
+
+
+
+/* ===== FEEDBACK PAGE STYLE ===== */
+/* Container for the feedback section */
+.feedback-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+/* Individual Feedback Card */
+.feedback-card {
+    padding: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.3s ease;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.feedback-card:hover {
+    background-color: #f8fafc;
+}
+
+.feedback-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* User Name */
+.feedback-card strong {
+    font-size: 1.1rem;
+    color: #1e293b;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Meta Data (Email & Date) */
+.feedback-meta {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Star Rating Style */
+.stars {
+    color: #f59e0b; /* Amber/Gold color */
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+/* The Message Text */
+.feedback-card p {
+    color: #475569;
+    line-height: 1.6;
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 4px solid #e2e8f0;
+    margin: 10px 0 0 0;
+}
+
+/* Page Title Adjustment */
+.page-title {
+    font-size: 1.5rem;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ================= THEME VARIABLES ================= */
+:root {
+    --primary: #ff7a00;
+    --primary-glow: rgba(255, 122, 0, 0.15);
+    --secondary: #2563eb;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #0f172a;
+    --text-light: #64748b;
+    --border: #f1f5f9;
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* ================= GLOBAL RESET ================= */
+
+
+a {
+    text-decoration: none;
+    color: var(--secondary);
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+a:hover { color: #1e40af; }
+
+/* ================= HEADER ================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #0f172a, #2563eb);
+}
+
+/* ================= STATS (The "Satisfying" Look) ================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-box {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+/* Abstract Shape instead of plain circle */
+.stat-box::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: var(--primary-glow);
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    z-index: 0;
+}
+
+.stat-box h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-dark);
+    position: relative;
+    z-index: 1;
+}
+
+.stat-box p {
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= MODERN SEARCH ================= */
+.search-box {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.search-box form {
+    display: flex;
+    gap: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--text-dark) ;
+    background: #fcfcfc;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.search-box button {
+    padding: 0 30px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #000;
+    transform: scale(1.02);
+}
+
+/* ================= PREMIUM TABLE ================= */
+.table-box {
+    background: var(--card-bg);
+    padding: 0; /* Changed for clean edge */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.table-box h2 {
+    padding: 25px 30px;
+    font-size: 20px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #fafbfc;
+    color: var(--text-light);
+    padding: 16px 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+td {
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    color: #4b5563;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:hover {
+    background: #fdfdfd;
+}
+
+/* ================= MODERN ACTION BUTTONS ================= */
+.btn-del {
+    background: #fef2f2;
+    color: #ef4444;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-del:hover {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width: 900px) {
+    .header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .search-box form { flex-direction: column; }
+    .search-box button { padding: 15px; }
+    td, th { padding: 15px 20px; }
+}
+
+
+
+
+
+
+
+
+
+
+/* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ================= VARIABLES ================= */
+:root {
+    --primary: #ff7a00;
+    --primary-hover: #e56b00;
+    --sidebar-bg: #1f2937;
+    --main-bg: #f8fafc;
+    --white: #ffffff;
+    --text-main: #111827;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ================= RESET & LAYOUT ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--main-bg);
+    overflow-x: hidden;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= FIXED SIDEBAR ================= */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-bg);
+    color: #fff;
+    padding: 30px 20px;
+    
+    /* KEY FIX: This keeps the sidebar locked on the left */
+    position: sticky;
+    top: 0;
+    height: 100vh; 
+    
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+}
+
+.sidebar .logout {
+    margin-top: auto; /* Pushes logout to the bottom */
+    color: #fca5a5;
+}
+
+/* ================= MAIN CONTENT (SCROLLABLE) ================= */
+.main {
+    flex: 1;
+    padding: 40px;
+    background: var(--main-bg);
+    min-width: 0; /* Prevents flexbox items from overflowing */
+}
+
+/* ================= PAGE COMPONENTS ================= */
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+.section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.section h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+}
+
+/* ================= MODERN TABLE ================= */
+.table-wrapper {
+    overflow-x: auto; /* Makes table scrollable on small screens */
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: #f1f5f9;
+    padding: 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 16px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    text-align: center;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* ================= BUTTONS & ACTIONS ================= */
+.btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 122, 0, 0.3);
+}
+
+.action a {
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 8px;
+    font-size: 14px;
+}
+
+.action a:not(.delete) { color: #3b82f6; }
+.action a.delete { color: #ef4444; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 20px;
+    }
+    .main {
+        padding: 20px;
+    }
+}
+
+
+
+
+
